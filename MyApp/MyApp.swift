@@ -6,13 +6,12 @@ struct MyApp: App {
         MenuBarExtra {
             ContentView()
         } label: {
-            Image("parcel-logo")
-                .renderingMode(.template)
+            Image(systemName: "shippingbox")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 26, height: 16)
-                .accessibilityLabel("Parcel")
+                .frame(width: 24, height: 16)
         }
         .menuBarExtraStyle(.window)
     }
 }
+
