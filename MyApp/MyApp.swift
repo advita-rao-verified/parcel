@@ -8,8 +8,9 @@ struct MyApp: App {
         } label: {
             Image(systemName: "shippingbox")
                 .resizable()
-                .scaledToFit()
-                .frame(width: 24, height: 16)
+                .scaledToFill()
+                .frame(width: 32, height: 15)
+                .clipped()
         }
         .menuBarExtraStyle(.window)
     }
