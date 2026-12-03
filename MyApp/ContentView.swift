@@ -1,12 +1,14 @@
+
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(spacing: 0) {
 
-            HStack {
+            // MARK: - Header
+            HStack(spacing: 12) {
                 Image(systemName: "shippingbox.fill")
-                    .font(.system(size: 20))
+                    .font(.system(size: 19))
                     .foregroundStyle(.white)
 
                 Text("Parcel")
@@ -19,43 +21,54 @@ struct ContentView: View {
                     NSApplication.shared.terminate(nil)
                 } label: {
                     Image(systemName: "xmark")
+                        .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(.gray)
                 }
                 .buttonStyle(.plain)
             }
+            .frame(height: 32)
 
-            Divider()
-                .overlay(Color.white.opacity(0.1))
+            Rectangle()
+                .fill(Color.white.opacity(0.12))
+                .frame(height: 1)
+                .padding(.top, 14)
 
-            VStack(spacing: 12) {
+            // MARK: - Empty State
+            HStack(spacing: 16) {
                 Image(systemName: "shippingbox")
-                    .font(.system(size: 38, weight: .ultraLight))
+                    .font(.system(size: 34, weight: .light))
                     .foregroundStyle(.gray)
 
-                Text("No packages yet")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("No packages yet")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.white)
 
-                Text("Your deliveries will appear here.")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.gray)
+                    Text("Your deliveries will appear here.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.gray)
+                }
+
+                Spacer()
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 35)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
+            // MARK: - Add Package
             Button {
-                // Add package functionality comes later
+                // We'll add functionality later
             } label: {
                 Label("Add Package", systemImage: "plus")
+                    .font(.system(size: 14, weight: .semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 7)
+                    .frame(height: 38)
             }
             .buttonStyle(.borderedProminent)
             .tint(.white)
         }
         .padding(22)
-        .frame(width: 350)
+        .frame(width: 500, height: 260)
         .background(Color.black)
         .preferredColorScheme(.dark)
     }
 }
+
