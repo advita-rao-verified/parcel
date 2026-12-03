@@ -6,11 +6,7 @@ struct MyApp: App {
         MenuBarExtra {
             ContentView()
         } label: {
-            Image("parcel-logo")
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 18, height: 18)
+            Image(systemName: "shippingbox")
         }
         .menuBarExtraStyle(.window)
     }
