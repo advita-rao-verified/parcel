@@ -101,6 +101,8 @@ struct ContentView: View {
         }
         .onAppear {
             loadData()
+            showingAddPackage = false
+            showingBudget = false
         }
     }
 
