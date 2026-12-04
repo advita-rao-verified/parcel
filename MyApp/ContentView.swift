@@ -487,6 +487,7 @@ private struct AddPackageSheet: View {
 
 // MARK: - Budget Editor
 
+
 private struct BudgetSheet: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -495,43 +496,118 @@ private struct BudgetSheet: View {
 
     @State private var draftBudget = 150.0
 
+    private let pink = Color(
+        red: 1, green: 0, blue: 0.478
+    )
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Text("Monthly budget")
-                .font(.system(size: 25, weight: .semibold))
+        VStack(alignment: .leading, spacing: 24) {
 
-            Text("Set how much you'd like to spend on online shopping each month.")
-                .font(.system(size: 13))
-                .foregroundStyle(ParcelStyle.secondary)
-
-            TextField(
-                "Budget",
-                value: $draftBudget,
-                format: .number
-            )
-
+            // HEADER
             HStack {
-                Button("Cancel") {
-                    dismiss()
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("MONTHLY BUDGET")
+                        .font(.system(
+                            size: 17,
+                            weight: .medium,
+                            design: .monospaced
+                        ))
+                        .tracking(3)
+                        .foregroundStyle(.white)
+
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(pink)
+                        .frame(width: 125, height: 2)
+                        .shadow(color: pink.opacity(0.5), radius: 6)
                 }
 
                 Spacer()
 
-                Button("Save budget") {
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(.gray)
+                }
+                .buttonStyle(.plain)
+            }
+
+            // DESCRIPTION
+            Text("Set your monthly online shopping limit.")
+                .font(.system(size: 13))
+                .foregroundStyle(Color(white: 0.65))
+
+            // INPUT
+            VStack(alignment: .leading, spacing: 10) {
+                Text("YOUR LIMIT")
+                    .font(.system(size: 10, weight: .medium))
+                    .tracking(1.5)
+                    .foregroundStyle(.gray)
+
+                HStack(spacing: 8) {
+                    Text("$")
+                        .foregroundStyle(pink)
+
+                    TextField(
+                        "150",
+                        value: $draftBudget,
+                        format: .number
+                    )
+                    .textFieldStyle(.plain)
+                    .foregroundStyle(.white)
+                }
+                .font(.system(size: 26, weight: .medium))
+                .padding(16)
+                .background(
+                    Color(white: 0.09),
+                    in: RoundedRectangle(cornerRadius: 12)
+                )
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(
+                            Color.white.opacity(0.12),
+                            lineWidth: 1
+                        )
+                }
+            }
+
+            // ACTIONS
+            HStack {
+                Button("Cancel") {
+                    dismiss()
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.gray)
+
+                Spacer()
+
+                Button {
                     budget = max(0, draftBudget)
                     onSave()
                     dismiss()
+                } label: {
+                    HStack(spacing: 9) {
+                        Text("SAVE BUDGET")
+
+                        Image(systemName: "arrow.up.right")
+                    }
+                    .font(.system(size: 11, weight: .semibold))
+                    .tracking(1)
+                    .foregroundStyle(pink)
                 }
-                .disabled(!draftBudget.isFinite || draftBudget < 0)
-                .tint(ParcelStyle.pink)
+                .buttonStyle(.plain)
+                .disabled(
+                    !draftBudget.isFinite || draftBudget < 0
+                )
             }
         }
-        .padding(25)
-        .frame(width: 380)
+        .padding(28)
+        .frame(width: 410)
+        .background(Color.black)
         .preferredColorScheme(.dark)
         .onAppear {
             draftBudget = budget
         }
     }
 }
-
