@@ -547,7 +547,7 @@ private struct BudgetSheet: View {
 
                 HStack(spacing: 8) {
                     Text("$")
-                        .foregroundStyle(pink)
+                        .foregroundStyle(pink.opacity(0.75))
 
                     TextField(
                         "150",
@@ -557,8 +557,9 @@ private struct BudgetSheet: View {
                     .textFieldStyle(.plain)
                     .foregroundStyle(.white)
                 }
-                .font(.system(size: 26, weight: .medium))
-                .padding(16)
+                .font(.system(size: 17, weight: .regular))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
                 .background(
                     Color(white: 0.09),
                     in: RoundedRectangle(cornerRadius: 12)
