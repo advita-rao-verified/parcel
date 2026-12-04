@@ -546,6 +546,8 @@ private struct AddPackageSheet: View {
     @State private var trackingNumber = ""
     @State private var status = "Ordered"
 
+    private let pink = ParcelStyle.pink
+
     private let statuses = [
         "Ordered",
         "In transit",
@@ -555,53 +557,124 @@ private struct AddPackageSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Add a package")
-                .font(
-                    .system(
-                        size: 25,
-                        weight: .semibold
+
+            // HEADER
+            HStack {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("ADD PACKAGE")
+                        .font(.system(
+                            size: 17,
+                            weight: .medium,
+                            design: .monospaced
+                        ))
+                        .tracking(3)
+                        .foregroundStyle(.white)
+
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(pink)
+                        .frame(width: 125, height: 2)
+                        .shadow(
+                            color: pink.opacity(0.5),
+                            radius: 6
+                        )
+                }
+
+                Spacer()
+
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.gray)
+                }
+                .buttonStyle(.plain)
+            }
+
+            Text("Track a new order and its spending.")
+                .font(.system(size: 12))
+                .foregroundStyle(ParcelStyle.secondary)
+
+            VStack(alignment: .leading, spacing: 15) {
+
+                fieldLabel("STORE")
+
+                TextField("Where did you shop?", text: $store)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 13))
+                    .padding(12)
+                    .background(
+                        ParcelStyle.card,
+                        in: RoundedRectangle(cornerRadius: 10)
                     )
+
+                fieldLabel("ORDER TOTAL")
+
+                HStack(spacing: 7) {
+                    Text("$")
+                        .foregroundStyle(pink.opacity(0.8))
+
+                    TextField(
+                        "0.00",
+                        value: $price,
+                        format: .number
+                    )
+                    .textFieldStyle(.plain)
+                }
+                .font(.system(size: 13))
+                .padding(12)
+                .background(
+                    ParcelStyle.card,
+                    in: RoundedRectangle(cornerRadius: 10)
                 )
 
-            Form {
-                TextField("Store", text: $store)
-
-                TextField(
-                    "Order total",
-                    value: $price,
-                    format: .number
-                )
+                fieldLabel("ORDER DATE")
 
                 DatePicker(
-                    "Order date",
+                    "",
                     selection: $date,
                     displayedComponents: .date
                 )
+                .labelsHidden()
+                .datePickerStyle(.compact)
+                .tint(pink)
+
+                fieldLabel("TRACKING NUMBER")
 
                 TextField(
-                    "Tracking number (optional)",
+                    "Optional",
                     text: $trackingNumber
                 )
+                .textFieldStyle(.plain)
+                .font(.system(size: 13))
+                .padding(12)
+                .background(
+                    ParcelStyle.card,
+                    in: RoundedRectangle(cornerRadius: 10)
+                )
 
-                Picker("Status", selection: $status) {
-                    ForEach(
-                        statuses,
-                        id: \.self
-                    ) { item in
+                fieldLabel("DELIVERY STATUS")
+
+                Picker("", selection: $status) {
+                    ForEach(statuses, id: \.self) { item in
                         Text(item).tag(item)
                     }
                 }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .tint(pink)
             }
-            .formStyle(.grouped)
 
             HStack {
                 Button("Cancel") {
                     dismiss()
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(.gray)
 
                 Spacer()
 
-                Button("Save package") {
+                Button {
                     let package = ParcelPackage(
                         store: store.trimmingCharacters(
                             in: .whitespacesAndNewlines
@@ -614,7 +687,20 @@ private struct AddPackageSheet: View {
 
                     onSave(package)
                     dismiss()
+                } label: {
+                    HStack(spacing: 8) {
+                        Text("SAVE PACKAGE")
+
+                        Image(systemName: "arrow.up.right")
+                    }
+                    .font(.system(
+                        size: 11,
+                        weight: .semibold
+                    ))
+                    .tracking(1)
+                    .foregroundStyle(pink)
                 }
+                .buttonStyle(.plain)
                 .disabled(
                     store.trimmingCharacters(
                         in: .whitespacesAndNewlines
@@ -622,14 +708,23 @@ private struct AddPackageSheet: View {
                     || !price.isFinite
                     || price < 0
                 )
-                .tint(ParcelStyle.pink)
             }
+            .padding(.top, 5)
         }
-        .padding(24)
-        .frame(width: 410, height: 410)
+        .padding(28)
+        .frame(width: 410)
+        .background(Color.black)
         .preferredColorScheme(.dark)
     }
+
+    private func fieldLabel(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 10, weight: .medium))
+            .tracking(1.5)
+            .foregroundStyle(.gray)
+    }
 }
+
 
 // MARK: - In-Popup Budget Editor
 
