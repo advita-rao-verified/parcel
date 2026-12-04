@@ -1,22 +1,6 @@
 
 import SwiftUI
 
-// MARK: - Design
-
-
-
-
-// MARK: - Package Model
-
-private struct ParcelPackage: Identifiable, Codable {
-    var id = UUID()
-    var store: String
-    var price: Double
-    var date: Date
-    var trackingNumber: String
-    var status: String
-}
-
 // MARK: - Dashboard
 
 struct ContentView: View {
