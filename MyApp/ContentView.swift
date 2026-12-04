@@ -110,7 +110,7 @@ struct ContentView: View {
             }
         }
         .frame(width: 500, height: 550)
-        .background(ParcelStyle.background)
+        .background(ParcelTheme.background)
         .preferredColorScheme(.dark)
         .animation(
             .easeInOut(duration: 0.18),
@@ -146,10 +146,10 @@ struct ContentView: View {
                     .foregroundStyle(.white)
 
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(ParcelStyle.pink)
+                    .fill(ParcelTheme.defaultAccent)
                     .frame(width: 145, height: 3)
                     .shadow(
-                        color: ParcelStyle.pink.opacity(0.45),
+                        color: ParcelTheme.defaultAccent.opacity(0.45),
                         radius: 7
                     )
             }
@@ -161,7 +161,7 @@ struct ContentView: View {
             } label: {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 19))
-                    .foregroundStyle(ParcelStyle.pink)
+                    .foregroundStyle(ParcelTheme.defaultAccent)
             }
             .buttonStyle(.plain)
             .help("Edit monthly budget")
@@ -176,7 +176,7 @@ struct ContentView: View {
                 Text("YOUR YEAR IN PACKAGES")
                     .font(.system(size: 12, weight: .medium))
                     .tracking(1.2)
-                    .foregroundStyle(ParcelStyle.secondary)
+                    .foregroundStyle(ParcelTheme.secondary)
 
                 HStack(
                     alignment: .firstTextBaseline,
@@ -194,7 +194,7 @@ struct ContentView: View {
 
                     Text("packages in \(thisYear)")
                         .font(.system(size: 13))
-                        .foregroundStyle(ParcelStyle.secondary)
+                        .foregroundStyle(ParcelTheme.secondary)
                 }
             }
 
@@ -202,10 +202,10 @@ struct ContentView: View {
 
             Image(systemName: "shippingbox")
                 .font(.system(size: 27, weight: .light))
-                .foregroundStyle(ParcelStyle.pink)
+                .foregroundStyle(ParcelTheme.defaultAccent)
                 .frame(width: 65, height: 65)
                 .background(
-                    ParcelStyle.pink.opacity(0.09),
+                    ParcelTheme.defaultAccent.opacity(0.09),
                     in: RoundedRectangle(cornerRadius: 17)
                 )
         }
@@ -229,7 +229,7 @@ struct ContentView: View {
 
                 Text("This year")
                     .font(.system(size: 12))
-                    .foregroundStyle(ParcelStyle.pink)
+                    .foregroundStyle(ParcelTheme.defaultAccent)
 
                 Spacer(minLength: 0)
             }
@@ -240,7 +240,7 @@ struct ContentView: View {
             .padding(17)
             .frame(height: 145)
             .background(
-                ParcelStyle.card,
+                ParcelTheme.card,
                 in: RoundedRectangle(cornerRadius: 17)
             )
 
@@ -272,7 +272,7 @@ struct ContentView: View {
                                 )
 
                             Capsule()
-                                .fill(ParcelStyle.pink)
+                                .fill(ParcelTheme.defaultAccent)
                                 .frame(
                                     width: geometry.size.width
                                         * budgetProgress
@@ -285,7 +285,7 @@ struct ContentView: View {
                         "\(monthlySpending.formatted(.currency(code: "USD"))) used"
                     )
                     .font(.system(size: 12))
-                    .foregroundStyle(ParcelStyle.secondary)
+                    .foregroundStyle(ParcelTheme.secondary)
                 }
                 .frame(
                     maxWidth: .infinity,
@@ -294,7 +294,7 @@ struct ContentView: View {
                 .padding(17)
                 .frame(height: 145)
                 .background(
-                    ParcelStyle.card,
+                    ParcelTheme.card,
                     in: RoundedRectangle(cornerRadius: 17)
                 )
             }
@@ -306,7 +306,7 @@ struct ContentView: View {
         Text(title)
             .font(.system(size: 11, weight: .medium))
             .tracking(1)
-            .foregroundStyle(ParcelStyle.secondary)
+            .foregroundStyle(ParcelTheme.secondary)
     }
 
     // MARK: - Deliveries
@@ -330,7 +330,7 @@ struct ContentView: View {
                                 : "View all ↗"
                         )
                         .font(.system(size: 12))
-                        .foregroundStyle(ParcelStyle.pink)
+                        .foregroundStyle(ParcelTheme.defaultAccent)
                     }
                     .buttonStyle(.plain)
                 }
@@ -345,7 +345,7 @@ struct ContentView: View {
                                 weight: .ultraLight
                             )
                         )
-                        .foregroundStyle(ParcelStyle.pink)
+                        .foregroundStyle(ParcelTheme.defaultAccent)
 
                     Text("No deliveries yet")
                         .font(
@@ -360,12 +360,12 @@ struct ContentView: View {
                         "Your packages will appear here."
                     )
                     .font(.system(size: 12))
-                    .foregroundStyle(ParcelStyle.secondary)
+                    .foregroundStyle(ParcelTheme.secondary)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 24)
                 .background(
-                    ParcelStyle.card,
+                    ParcelTheme.card,
                     in: RoundedRectangle(cornerRadius: 17)
                 )
             } else {
@@ -387,10 +387,10 @@ struct ContentView: View {
                         weight: .light
                     )
                 )
-                .foregroundStyle(ParcelStyle.pink)
+                .foregroundStyle(ParcelTheme.defaultAccent)
                 .frame(width: 44, height: 44)
                 .background(
-                    ParcelStyle.pink.opacity(0.09),
+                    ParcelTheme.defaultAccent.opacity(0.09),
                     in: RoundedRectangle(cornerRadius: 12)
                 )
 
@@ -407,7 +407,7 @@ struct ContentView: View {
 
                 Text(package.status)
                     .font(.system(size: 12))
-                    .foregroundStyle(ParcelStyle.secondary)
+                    .foregroundStyle(ParcelTheme.secondary)
             }
 
             Spacer()
@@ -421,7 +421,7 @@ struct ContentView: View {
         }
         .padding(15)
         .background(
-            ParcelStyle.card,
+            ParcelTheme.card,
             in: RoundedRectangle(cornerRadius: 17)
         )
         .contextMenu {
@@ -443,7 +443,7 @@ struct ContentView: View {
         HStack {
             HStack(spacing: 7) {
                 Circle()
-                    .fill(ParcelStyle.pink)
+                    .fill(ParcelTheme.defaultAccent)
                     .frame(width: 6, height: 6)
 
                 Text("\(packages.count) TOTAL PACKAGES")
@@ -454,7 +454,7 @@ struct ContentView: View {
                         )
                     )
                     .tracking(1)
-                    .foregroundStyle(ParcelStyle.secondary)
+                    .foregroundStyle(ParcelTheme.secondary)
             }
 
             Spacer()
@@ -473,7 +473,7 @@ struct ContentView: View {
                     )
                 )
                 .tracking(0.5)
-                .foregroundStyle(ParcelStyle.pink)
+                .foregroundStyle(ParcelTheme.defaultAccent)
             }
             .buttonStyle(.plain)
         }
@@ -526,7 +526,7 @@ private struct AddPackageSheet: View {
     @State private var trackingNumber = ""
     @State private var status = "Ordered"
 
-    private let pink = ParcelStyle.pink
+    private let pink = ParcelTheme.defaultAccent
 
     private let statuses = [
         "Ordered",
@@ -573,7 +573,7 @@ private struct AddPackageSheet: View {
 
             Text("Track a new order and its spending.")
                 .font(.system(size: 12))
-                .foregroundStyle(ParcelStyle.secondary)
+                .foregroundStyle(ParcelTheme.secondary)
 
             VStack(alignment: .leading, spacing: 15) {
 
@@ -584,7 +584,7 @@ private struct AddPackageSheet: View {
                     .font(.system(size: 13))
                     .padding(12)
                     .background(
-                        ParcelStyle.card,
+                        ParcelTheme.card,
                         in: RoundedRectangle(cornerRadius: 10)
                     )
 
@@ -604,7 +604,7 @@ private struct AddPackageSheet: View {
                 .font(.system(size: 13))
                 .padding(12)
                 .background(
-                    ParcelStyle.card,
+                    ParcelTheme.card,
                     in: RoundedRectangle(cornerRadius: 10)
                 )
 
@@ -629,7 +629,7 @@ private struct AddPackageSheet: View {
                 .font(.system(size: 13))
                 .padding(12)
                 .background(
-                    ParcelStyle.card,
+                    ParcelTheme.card,
                     in: RoundedRectangle(cornerRadius: 10)
                 )
 
@@ -716,7 +716,7 @@ private struct BudgetEditor: View {
 
     @State private var draftBudget = 150.0
 
-    private let pink = ParcelStyle.pink
+    private let pink = ParcelTheme.defaultAccent
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
