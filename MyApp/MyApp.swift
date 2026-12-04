@@ -1,3 +1,4 @@
+
 import SwiftUI
 
 @main
@@ -7,10 +8,7 @@ struct MyApp: App {
             ContentView()
         } label: {
             Image(systemName: "shippingbox")
-                .resizable()
-                .scaledToFill()
-                .frame(width: 32, height: 15)
-                .clipped()
+                .font(.system(size: 15))
         }
         .menuBarExtraStyle(.window)
     }
