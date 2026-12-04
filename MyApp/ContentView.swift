@@ -3,12 +3,8 @@ import SwiftUI
 
 // MARK: - Design
 
-private enum ParcelStyle {
-    static let pink = Color(red: 1, green: 0, blue: 0.478)
-    static let background = Color.black
-    static let card = Color(red: 0.075, green: 0.075, blue: 0.075)
-    static let secondary = Color(white: 0.62)
-}
+
+
 
 // MARK: - Package Model
 
