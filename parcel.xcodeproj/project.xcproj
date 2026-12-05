@@ -12,6 +12,7 @@
   },
   "files": [
     { "kind": "folder", "path": "MyApp", "target-membership": [ "MyApp" ] },
+    { "path": "coastlines.geojson", "target-membership": [ "MyApp/resources" ] },
     {
       "kind": "group",
       "name": "Products",
