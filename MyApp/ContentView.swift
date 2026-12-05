@@ -10,6 +10,7 @@ struct ContentView: View {
 
     @State private var showingAddPackage = false
     @State private var showingBudget = false
+    @State private var showingAppearance = false
     @State private var showingAll = false
 
     private let calendar = Calendar.current
@@ -147,10 +148,10 @@ struct ContentView: View {
                     .foregroundStyle(.white)
 
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(ParcelTheme.defaultAccent)
+                    .fill(appearance.accent)
                     .frame(width: 145, height: 3)
                     .shadow(
-                        color: ParcelTheme.defaultAccent.opacity(0.45),
+                        color: appearance.accent.opacity(0.45),
                         radius: 7
                     )
             }
@@ -162,7 +163,7 @@ struct ContentView: View {
             } label: {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 19))
-                    .foregroundStyle(ParcelTheme.defaultAccent)
+                    .foregroundStyle(appearance.accent)
             }
             .buttonStyle(.plain)
             .help("Edit monthly budget")
@@ -203,10 +204,10 @@ struct ContentView: View {
 
             Image(systemName: "shippingbox")
                 .font(.system(size: 27, weight: .light))
-                .foregroundStyle(ParcelTheme.defaultAccent)
+                .foregroundStyle(appearance.accent)
                 .frame(width: 65, height: 65)
                 .background(
-                    ParcelTheme.defaultAccent.opacity(0.09),
+                    appearance.accent.opacity(0.09),
                     in: RoundedRectangle(cornerRadius: 17)
                 )
         }
@@ -230,7 +231,7 @@ struct ContentView: View {
 
                 Text("This year")
                     .font(.system(size: 12))
-                    .foregroundStyle(ParcelTheme.defaultAccent)
+                    .foregroundStyle(appearance.accent)
 
                 Spacer(minLength: 0)
             }
@@ -273,7 +274,7 @@ struct ContentView: View {
                                 )
 
                             Capsule()
-                                .fill(ParcelTheme.defaultAccent)
+                                .fill(appearance.accent)
                                 .frame(
                                     width: geometry.size.width
                                         * budgetProgress
@@ -331,7 +332,7 @@ struct ContentView: View {
                                 : "View all ↗"
                         )
                         .font(.system(size: 12))
-                        .foregroundStyle(ParcelTheme.defaultAccent)
+                        .foregroundStyle(appearance.accent)
                     }
                     .buttonStyle(.plain)
                 }
@@ -346,7 +347,7 @@ struct ContentView: View {
                                 weight: .ultraLight
                             )
                         )
-                        .foregroundStyle(ParcelTheme.defaultAccent)
+                        .foregroundStyle(appearance.accent)
 
                     Text("No deliveries yet")
                         .font(
@@ -388,10 +389,10 @@ struct ContentView: View {
                         weight: .light
                     )
                 )
-                .foregroundStyle(ParcelTheme.defaultAccent)
+                .foregroundStyle(appearance.accent)
                 .frame(width: 44, height: 44)
                 .background(
-                    ParcelTheme.defaultAccent.opacity(0.09),
+                    appearance.accent.opacity(0.09),
                     in: RoundedRectangle(cornerRadius: 12)
                 )
 
@@ -444,7 +445,7 @@ struct ContentView: View {
         HStack {
             HStack(spacing: 7) {
                 Circle()
-                    .fill(ParcelTheme.defaultAccent)
+                    .fill(appearance.accent)
                     .frame(width: 6, height: 6)
 
                 Text("\(packages.count) TOTAL PACKAGES")
@@ -474,7 +475,7 @@ struct ContentView: View {
                     )
                 )
                 .tracking(0.5)
-                .foregroundStyle(ParcelTheme.defaultAccent)
+                .foregroundStyle(appearance.accent)
             }
             .buttonStyle(.plain)
         }
@@ -527,7 +528,7 @@ private struct AddPackageSheet: View {
     @State private var trackingNumber = ""
     @State private var status = "Ordered"
 
-    private let pink = ParcelTheme.defaultAccent
+    private let pink = appearance.accent
 
     private let statuses = [
         "Ordered",
