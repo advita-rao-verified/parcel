@@ -9,6 +9,7 @@ import SwiftUI
 // MARK: - In-Popup Budget Editor
 
 struct BudgetEditor: View {
+    @ObservedObject private var appearance = ParcelAppearance.shared
     @Binding var budget: Double
 
     let onSave: () -> Void
@@ -16,7 +17,9 @@ struct BudgetEditor: View {
 
     @State private var draftBudget = 150.0
 
-    private let pink = ParcelTheme.defaultAccent
+    private var pink: Color {
+        appearance.accent
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
