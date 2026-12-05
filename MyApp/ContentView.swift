@@ -212,8 +212,8 @@ struct ContentView: View {
 
             Button {
                 showingBudget = false
-                showingAppearance = false
-                showingSettings = true
+                showingSettings = false
+                showingAppearance = true
             } label: {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 19))
