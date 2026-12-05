@@ -4,6 +4,7 @@ import SwiftUI
 // MARK: - Dashboard
 
 struct ContentView: View {
+    @ObservedObject private var appearance = ParcelAppearance.shared
     @State private var packages: [ParcelPackage] = []
     @State private var monthlyBudget = 150.0
 
