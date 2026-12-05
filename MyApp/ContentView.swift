@@ -334,23 +334,21 @@ struct ContentView: View {
                     .lineLimit(1)
                     .foregroundStyle(.white)
 
-                    GeometryReader { geometry in {
-                        let progressWidth =
-                            geometry.size.width * budgetProgress
-
+                    
+                    GeometryReader { geometry in
                         ZStack(alignment: .leading) {
-
                             Capsule()
-                                .fill(
-                                    Color.white.opacity(0.16)
-                                )
+                                .fill(Color.white.opacity(0.16))
 
                             Capsule()
                                 .fill(appearance.accent)
-                                .frame(width: progressWidth)
+                                .frame(
+                                    width: geometry.size.width * budgetProgress
+                                )
                         }
-                    }}
+                    }
                     .frame(height: 5)
+
 
                     Text(
                         "\(monthlySpending.formatted(.currency(code: "USD"))) used"
