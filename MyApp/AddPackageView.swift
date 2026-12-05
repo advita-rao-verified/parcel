@@ -76,6 +76,8 @@ struct AddPackageSheet: View {
                 fieldLabel("STORE")
 
                 TextField("Where did you shop?", text: $store)
+                    .foregroundStyle(.white)
+                        .tint(accent)
                     .textFieldStyle(.plain)
                     .font(.system(size: 13))
                     .padding(12)
@@ -94,8 +96,11 @@ struct AddPackageSheet: View {
                         "0.00",
                         value: $price,
                         format: .number
+                        
                     )
                     .textFieldStyle(.plain)
+                    .foregroundStyle(.white)
+                    .tint(accent)
                 }
                 .font(.system(size: 13))
                 .padding(12)
@@ -197,5 +202,6 @@ struct AddPackageSheet: View {
             .font(.system(size: 10, weight: .medium))
             .tracking(1.5)
             .foregroundStyle(.gray)
+            .environment(\.colorScheme, .dark)
     }
 }
