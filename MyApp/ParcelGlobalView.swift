@@ -6,31 +6,15 @@
 //
 
 
+
 import SwiftUI
-import MapKit
+import SceneKit
 
 struct ParcelGlobeView: View {
     @ObservedObject private var appearance = ParcelAppearance.shared
 
-    @State private var camera = MapCameraPosition.camera(
-        MapCamera(
-            centerCoordinate: CLLocationCoordinate2D(
-                latitude: 15,
-                longitude: -25
-            ),
-            distance: 35_000_000,
-            heading: 0,
-            pitch: 0
-        )
-    )
-
-    private var accent: Color {
-        appearance.accent
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-
             HStack {
                 Text("PACKAGE WORLDVIEW")
                     .font(.system(
@@ -44,31 +28,30 @@ struct ParcelGlobeView: View {
                 Spacer()
 
                 Image(systemName: "globe")
-                    .foregroundStyle(accent)
+                    .foregroundStyle(appearance.accent)
             }
 
             ZStack {
                 Circle()
                     .stroke(
-                        accent.opacity(0.22),
+                        appearance.accent.opacity(0.3),
                         lineWidth: 2
                     )
-                    .blur(radius: 9)
+                    .blur(radius: 8)
 
                 Circle()
                     .stroke(
-                        accent.opacity(0.9),
+                        appearance.accent,
                         lineWidth: 1
                     )
 
-                Map(position: $camera, interactionModes: [.pan, .rotate]) {
-                }
-                .mapStyle(.imagery(elevation: .flat))
-                .mapControlVisibility(.hidden)
-                .clipShape(Circle())
+                ParcelGlobeScene(
+                    accent: appearance.accent
+                )
                 .padding(3)
+                .clipShape(Circle())
             }
-            .frame(width: 230, height: 230)
+            .frame(width: 210, height: 210)
             .frame(maxWidth: .infinity)
 
             HStack {
@@ -78,11 +61,11 @@ struct ParcelGlobeView: View {
                 Spacer()
 
                 Circle()
-                    .fill(accent)
+                    .fill(appearance.accent)
                     .frame(width: 5, height: 5)
 
                 Text("INTERACTIVE")
-                    .foregroundStyle(accent)
+                    .foregroundStyle(appearance.accent)
             }
             .font(.system(
                 size: 10,
@@ -96,5 +79,68 @@ struct ParcelGlobeView: View {
             in: RoundedRectangle(cornerRadius: 17)
         )
         .preferredColorScheme(.dark)
+    }
+}
+
+private struct ParcelGlobeScene: NSViewRepresentable {
+    let accent: Color
+
+    func makeNSView(context: Context) -> SCNView {
+        let view = SCNView()
+        view.scene = SCNScene()
+        view.backgroundColor = .clear
+        view.allowsCameraControl = true
+        view.autoenablesDefaultLighting = false
+        view.rendersContinuously = true
+
+        let sphere = SCNSphere(radius: 1)
+        sphere.segmentCount = 96
+
+        let material = SCNMaterial()
+        material.diffuse.contents = NSColor.black
+        material.lightingModel = .constant
+        sphere.materials = [material]
+
+        let globe = SCNNode(geometry: sphere)
+        globe.name = "parcelGlobe"
+        view.scene?.rootNode.addChildNode(globe)
+
+        let camera = SCNCamera()
+        camera.usesOrthographicProjection = true
+        camera.orthographicScale = 2.5
+
+        let cameraNode = SCNNode()
+        cameraNode.camera = camera
+        cameraNode.position = SCNVector3(0, 0, 5)
+        view.scene?.rootNode.addChildNode(cameraNode)
+        view.pointOfView = cameraNode
+
+        let rotation = SCNAction.rotateBy(
+            x: 0,
+            y: CGFloat.pi * 2,
+            z: 0,
+            duration: 90
+        )
+
+        globe.runAction(
+            .repeatForever(rotation),
+            forKey: "automaticRotation"
+        )
+
+        return view
+    }
+
+    func updateNSView(_ view: SCNView, context: Context) {
+        guard let globe = view.scene?
+            .rootNode.childNode(
+                withName: "parcelGlobe",
+                recursively: false
+            ) else {
+            return
+        }
+
+        // The coastline and glow geometry will use
+        // the selected accent color in our next step.
+        _ = globe
     }
 }

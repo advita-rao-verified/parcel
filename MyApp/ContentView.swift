@@ -82,6 +82,8 @@ struct ContentView: View {
                         .frame(height: 1)
 
                     statistics
+                    
+                    ParcelGlobeView()
 
                     deliveries
 
