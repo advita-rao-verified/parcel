@@ -110,7 +110,7 @@ private struct GlobeSceneView: NSViewRepresentable {
 
         let camera = SCNCamera()
         camera.usesOrthographicProjection = true
-        camera.orthographicScale = 2.1
+        camera.orthographicScale = 1.05
         camera.zNear = 0.1
         camera.zFar = 100
 
@@ -290,9 +290,9 @@ private struct GlobeSceneView: NSViewRepresentable {
                 let dx = translation.x - lastTranslation.x
                 let dy = translation.y - lastTranslation.y
 
-                globe.eulerAngles.y += Float(dx * 0.008)
-                globe.eulerAngles.x += Float(dy * 0.008)
-
+                globe.eulerAngles.y += CGFloat(dx * 0.008)
+                globe.eulerAngles.x += CGFloat(dy * 0.008)
+                
                 lastTranslation = translation
 
             case .ended, .cancelled:
