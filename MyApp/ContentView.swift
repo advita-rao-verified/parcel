@@ -9,7 +9,7 @@ struct ContentView: View {
 
     @State private var packages: [ParcelPackage] = []
     @State private var monthlyBudget = 150.0
-
+    @State private var showingSettings = false
     @State private var showingAddPackage = false
     @State private var showingBudget = false
     @State private var showingAppearance = false
@@ -210,14 +210,15 @@ struct ContentView: View {
 
             Button {
                 showingBudget = false
-                showingAppearance = true
+                showingAppearance = false
+                showingSettings = true
             } label: {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 19))
                     .foregroundStyle(appearance.accent)
             }
             .buttonStyle(.plain)
-            .help("Appearance settings")
+            .help("Settings")
         }
     }
 
