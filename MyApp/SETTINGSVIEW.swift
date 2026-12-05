@@ -6,6 +6,7 @@
 //
 
 
+
 import SwiftUI
 
 struct SettingsView: View {
@@ -13,6 +14,7 @@ struct SettingsView: View {
 
     let onAppearance: () -> Void
     let onBudget: () -> Void
+    let onTracking: () -> Void
     let onClose: () -> Void
 
     private var accent: Color {
@@ -22,7 +24,8 @@ struct SettingsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
 
-            // MARK: Header
+            // MARK: - Header
+
             HStack {
                 VStack(alignment: .leading, spacing: 9) {
                     Text("S E T T I N G S")
@@ -49,7 +52,10 @@ struct SettingsView: View {
                 .font(.system(size: 12))
                 .foregroundStyle(.gray)
 
+            // MARK: - Settings Options
+
             VStack(spacing: 10) {
+
                 settingsRow(
                     icon: "paintpalette",
                     title: "Appearance",
@@ -73,13 +79,15 @@ struct SettingsView: View {
 
                 settingsRow(
                     icon: "shippingbox",
-                    title: "Package Tracking",
-                    subtitle: "Coming soon",
-                    action: nil
+                    title: "Tracking API",
+                    subtitle: "Ship24 connection & tracking preferences",
+                    action: onTracking
                 )
             }
 
             Spacer(minLength: 0)
+
+            // MARK: - Footer
 
             HStack {
                 Text("PARCEL")
@@ -99,6 +107,8 @@ struct SettingsView: View {
         .background(Color.black)
         .preferredColorScheme(.dark)
     }
+
+    // MARK: - Reusable Settings Row
 
     private func settingsRow(
         icon: String,
