@@ -225,7 +225,7 @@ struct TrackingSettingsView: View {
                 .foregroundStyle(.gray)
         }
         .padding(22)
-        .frame(width: 410, height: 440)
+        .frame(width: 410, height: 500)
         .background(ParcelTheme.background)
         .preferredColorScheme(.dark)
         .onAppear {
