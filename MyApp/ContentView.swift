@@ -157,10 +157,78 @@ struct ContentView: View {
                         with: .scale(scale: 0.97)
                     )
                 )
+                
                 .zIndex(4)
+            }
+
+            // MARK: - Settings Overlay
+
+            if showingSettings {
+                Color.black.opacity(0.65)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        showingSettings = false
+                    }
+                    .zIndex(5)
+
+                SettingsView(
+                    onAppearance: {
+                        showingSettings = false
+                        showingAppearance = true
+                    },
+                    onBudget: {
+                        showingSettings = false
+                        showingBudget = true
+                    },
+                    onTracking: {
+                        showingSettings = false
+                        showingTracking = true
+                    },
+                    onClose: {
+                        showingSettings = false
+                    }
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .transition(
+                    .opacity.combined(with: .scale(scale: 0.97))
+                )
+                .zIndex(6)
+            }
+
+            // MARK: - Tracking API Overlay
+
+            if showingTracking {
+                Color.black.opacity(0.65)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        showingTracking = false
+                    }
+                    .zIndex(7)
+
+                VStack(alignment: .trailing, spacing: 0) {
+                    Button {
+                        showingTracking = false
+                        showingSettings = true
+                    } label: {
+                        Image(systemName: "arrow.left")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(14)
+
+                    TrackingSettingsView()
+                }
+                .background(ParcelTheme.background)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .transition(
+                    .opacity.combined(with: .scale(scale: 0.97))
+                )
+                .zIndex(8)
             }
         }
         .frame(width: 500, height: 550)
+
         .background(ParcelTheme.background)
         .preferredColorScheme(.dark)
         .animation(
