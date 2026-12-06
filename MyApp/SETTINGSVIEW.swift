@@ -22,7 +22,8 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
 
             // MARK: - Header
 
@@ -102,9 +103,11 @@ struct SettingsView: View {
                     .foregroundStyle(.gray)
             }
         }
-        .padding(25)
+            .padding(20)
+        }
         .frame(width: 410, height: 430)
         .background(Color.black)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
         .preferredColorScheme(.dark)
     }
 
