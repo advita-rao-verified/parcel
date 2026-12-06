@@ -16,6 +16,8 @@ struct TrackingSettingsView: View {
     @State private var showToken = false
     @State private var message = ""
     @State private var showingDeleteConfirmation = false
+    @State private var isTesting = false
+    @State private var connectionResult = ""
 
     private var accent: Color {
         appearance.accent
@@ -153,6 +155,52 @@ struct TrackingSettingsView: View {
                 Text(message)
                     .font(.system(size: 11))
                     .foregroundStyle(ParcelTheme.secondary)
+            }
+            
+            // MARK: - Test API Connection
+
+            Button {
+                Task {
+                    isTesting = true
+                    connectionResult = ""
+
+                    defer { isTesting = false }
+
+                    do {
+                        let status = try await TrackingService.shared.testConnection()
+                        connectionResult = "Connected! Ship24 responded with HTTP \(status)."
+                    } catch {
+                        connectionResult = "Connection failed: \(error.localizedDescription)"
+                    }
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    if isTesting {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Image(systemName: "network")
+                    }
+
+                    Text(isTesting ? "TESTING..." : "TEST CONNECTION")
+                }
+                .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(
+                    ParcelTheme.card,
+                    in: RoundedRectangle(cornerRadius: 11)
+                )
+            }
+            .buttonStyle(.plain)
+            .disabled(!isConnected || isTesting)
+
+            if !connectionResult.isEmpty {
+                Text(connectionResult)
+                    .font(.system(size: 11))
+                    .foregroundStyle(ParcelTheme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             // MARK: - Disconnect
