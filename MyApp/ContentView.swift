@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var packages: [ParcelPackage] = []
     @State private var monthlyBudget = 150.0
     @State private var showingSettings = false
+    @State private var showingTracking = false
     @State private var showingAddPackage = false
     @State private var showingBudget = false
     @State private var showingAppearance = false
