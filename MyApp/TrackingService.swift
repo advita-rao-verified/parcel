@@ -94,3 +94,66 @@ final class TrackingService {
         return !token.isEmpty
     }
 }
+
+
+import Foundation
+
+// MARK: - Ship24 API Networking
+
+extension TrackingService {
+
+    enum APIError: LocalizedError {
+        case missingToken
+        case invalidResponse
+        case httpError(Int)
+
+        var errorDescription: String? {
+            switch self {
+            case .missingToken:
+                return "No Ship24 API token is saved."
+
+            case .invalidResponse:
+                return "Ship24 returned an invalid response."
+
+            case .httpError(let status):
+                return "Ship24 returned HTTP status \(status)."
+            }
+        }
+    }
+
+    func testConnection() async throws -> Int {
+        guard let token = loadToken(), !token.isEmpty else {
+            throw APIError.missingToken
+        }
+
+        let url = URL(
+            string: "https://api.ship24.com/public/v1/trackers"
+        )!
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue(
+            "Bearer \(token)",
+            forHTTPHeaderField: "Authorization"
+        )
+        request.setValue(
+            "application/json",
+            forHTTPHeaderField: "Accept"
+        )
+
+        let (_, response) = try await URLSession.shared.data(
+            for: request
+        )
+
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw APIError.invalidResponse
+        }
+
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw APIError.httpError(httpResponse.statusCode)
+        }
+
+        return httpResponse.statusCode
+    }
+}
+
